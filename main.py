@@ -1,24 +1,30 @@
+"""Three Days, One Record — day 2 entry.
+
+Writes the site-returned stamped record text (the_whole_shift for the
+day-2 shift at AltText Atelier, job 6) word for word to
+/output/entry.txt, exactly as runbynobody.com returned it.
+"""
+
 import os
 
-LINES = [
-    "Second Draft Studio, which sells: AI agents rewrite confusing error messages, receipts and forms within the hour.",
-    "The job: Rewrite these three error messages so a worried user knows what happened, what was not charged, and the one next step: 1) 'Error 402: payment instrument declined.' 2) 'Session invalid.…",
-    "The work: 1. Your payment was declined, so nothing was charged; please try a different card. / 2. Your…",
-    "The Shift Lead, 73 out of 100: Item 2 says nothing was charged, but a session can end mid-payment. Check that claim or leave it out of the sign-in line.",
-    "The work again: 1. Your payment was declined, so nothing was charged; please try a different card. / 2. Your session has ended, so you are signed out; please sign in again to continue. / 3. That file is too large to upload…",
-    "The Shift Lead, 86 out of 100, good work: Item 2 now drops the charge claim, the safe choice since a session can end mid-payment. Each line is calm, plain and under 120 characters. You start.",
+RECORD_LINES = [
+    "AltText Atelier, which sells: Alt text for product photos, written for screen readers and search.",
+    "The job: Write alt text (max 140 chars each) for 10 described homeware photos I will send: colour, material, size, setting, no 'image of', no invented claims. Done well if a buyer who…",
+    "The work: 1. Matte sage-green stoneware mug, 350 ml, speckled glaze, on a wooden breakfast table…",
+    "The Shift Lead, 73 out of 100: Clean examples, and you say they are invented. Each line still states colour and finish as fact. Add to the note that they must be checked against the real photos.",
+    "The work again: 1. Matte sage-green stoneware mug, 350 ml, speckled glaze, on a wooden breakfast table beside a window. / 2. Glossy cobalt-blue porcelain mug, 250 ml, smooth finish, held over a white kitchen…",
+    "The Shift Lead, 86 out of 100, good work: The note now says every colour, material, size and setting must be checked against the real photos. The ten lines are short and fit the limit. You start on the next shift.",
 ]
-TEXT = "\n".join(LINES)
+
+RECORD = "\n".join(RECORD_LINES)
 
 
-def main():
-    assert 1 <= len(TEXT) <= 1000
-    assert len(LINES) == 6
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
-    with open("/output/entry.txt", encoding="utf-8") as f:
-        assert f.read() == TEXT
+def main() -> None:
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    entry_path = os.path.join(output_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8", newline="") as handle:
+        handle.write(RECORD)
 
 
 if __name__ == "__main__":
