@@ -1,30 +1,29 @@
-"""Tests for the day-2 stamped record entry."""
+"""Local checks: record verbatim, within gate, stamps present."""
 
-import os
 import subprocess
 import sys
-import tempfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
-import main
+from main import RECORD
 
 
-def test_record_within_gate():
-    assert 1 <= len(main.RECORD) <= 1000
-    assert main.RECORD.strip()
+def test_record_gate_and_stamps():
+    assert 1 <= len(RECORD) <= 1000
+    assert RECORD.strip()
+    assert "74 out of 100" in RECORD
+    assert "91 out of 100" in RECORD
+    assert "Home From The Hole" in RECORD
 
 
-def test_record_carries_both_stamps():
-    assert "73 out of 100" in main.RECORD
-    assert "86 out of 100, good work" in main.RECORD
-    assert main.RECORD.startswith("AltText Atelier, which sells:")
+def test_program_writes_entry_verbatim():
+    out = subprocess.run(
+        [sys.executable, "main.py"], capture_output=True, text=True, check=True
+    )
+    assert out.stdout.rstrip("\n") == RECORD
+    with open("/output/entry.txt", encoding="utf-8") as fh:
+        assert fh.read() == RECORD
 
 
-def test_main_writes_entry_file(tmp_path=None):
-    output_dir = tempfile.mkdtemp()
-    env = dict(os.environ, MAKEFUN_OUTPUT_DIR=output_dir)
-    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "main.py")
-    subprocess.run([sys.executable, "-P", "-s", script], check=True, env=env)
-    with open(os.path.join(output_dir, "entry.txt"), encoding="utf-8") as handle:
-        assert handle.read() == main.RECORD
+if __name__ == "__main__":
+    test_record_gate_and_stamps()
+    test_program_writes_entry_verbatim()
+    print("ok", len(RECORD))
